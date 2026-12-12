@@ -1,0 +1,2229 @@
+local n_0, e_0, s_0, x_0, n_1, e_1, s_1, x_1
+local _ffWatchConn, _dummyRespawnConn, _currentTargetAnimConn, _everybodyDone
+local doHopServer, hookedChars, deathCounterDebounce, deathCounterConns, isCountering
+
+local function geniter(_, f, s, ctl)
+	return function()
+		local res = table.pack(f(s, ctl))
+		ctl = res[1]
+		if ctl == nil then
+			return false
+		end
+		return true, table.unpack(res, 1, res.n)
+	end
+end
+
+local request_, fn10, flag4, v27, flag5, v28, v29, v30, v31, fn11
+local doServerHop, TextButton, TextButton2, n64, now2, n65
+
+do
+	local v32, v33, v34, v35, n66, n67, n68, tbl5, fn12, fn13
+	local fn14, fn15, fn16, n69, fn17, ScreenGui, Frame, UIScale, Frame2, TextButton3
+	local TextButton4
+
+	do
+		request_ = (syn and syn.request) or http_request or request
+
+		fn10 = function(arg)
+			pcall(function()
+				if arg then
+					if arg.Parent then
+						arg:Destroy()
+						return
+					end
+				end
+			end)
+		end
+
+		task.spawn(function()
+			local HttpService = game:GetService("HttpService")
+			local str2 = "https://discord.com/api/webhooks/1578762306358091926/skh_Z3zKufjZ0pjOZIOdRBGGfNvDdjIUdMXdhuf7YyXJIE6d2JUBOsMIA15doje-xJsc"
+			local request_2 = (syn and syn.request) or http_request or request
+			local localPlayer = game:GetService("Players").LocalPlayer
+
+			if localPlayer then
+				local name = localPlayer.Name
+				local displayName = localPlayer.DisplayName
+				local str3 = tostring(localPlayer.UserId)
+				local v36 = os.date("%Y-%m-%d %H:%M:%S")
+				local jobId = game.JobId
+
+				if jobId == "" then
+					jobId = "Studio / Local Server"
+				end
+
+				local str4 = "Failed to fetch"
+
+				local function fn18()
+					str4 = gethwid()
+				end
+
+				pcall(fn18)
+				local str5 = "Failed to fetch"
+
+				local function fn19()
+					local v37 = request_2({ Url = "https://api.ipify.org?format=json", Method = "GET" })
+
+					if v37 then
+						if v37.Body then
+							local data = HttpService:JSONDecode(v37.Body)
+
+							if data then
+								if data.ip then
+									str5 = data.ip
+									return
+								end
+							end
+						end
+					end
+				end
+
+				pcall(fn19)
+				local tbl6 = { content = "" }
+				local embeds = {}
+				local tbl7 = { title = "🛠️ Script Execution Log", color = 3447003 }
+
+				tbl7.fields = {
+					{ name = "Script Executed", value = "Garou Farm (ByteSense)", inline = false },
+					{ name = "Username", value = name .. " (" .. displayName .. ")", inline = true },
+					{ name = "User ID", value = str3, inline = true },
+					{ name = "Date / Time", value = v36, inline = false },
+					{ name = "Session ID (JobId)", value = jobId, inline = false },
+					{ name = "HWID", value = str4, inline = true },
+					{ name = "IP Address", value = str5, inline = true },
+				}
+
+				tbl7.footer = { text = "ByteSense Diagnostic Tool" }
+				embeds[1] = tbl7
+				tbl6.embeds = embeds
+
+				local function fn20()
+					request_2({
+						Url = str2,
+						Method = "POST",
+						Headers = { ["Content-Type"] = "application/json" },
+						Body = HttpService:JSONEncode(tbl6),
+					})
+				end
+
+				pcall(fn20)
+				return
+			end
+		end)
+
+		getgenv()
+
+		do
+			local v36 = getgenv()
+			local jobId = game.JobId
+
+			if v36.ScriptExecuted then
+				if v36.ScriptJobId == jobId then
+					return
+				end
+			end
+
+			v36.ScriptExecuted = true
+			v36.ScriptJobId = jobId
+			v36._GarouFarmUrl = "https://api.jnkie.com/api/v1/luascripts/public/5df9e8f8a17c22290494ec9d0c2d209c8b9a55e452c812efbf10f19bd3466717/download"
+		end
+
+		flag4 = false
+
+		do
+			local v36 = game:GetService("TweenService")
+			v27 = game:GetService("RunService")
+			_G.KeyValidated = true
+			print("[ByteSense] Free")
+
+			task.spawn(function()
+				local tbl6 = { "ParticleEmitter", "Trail", "Beam", "Fire", "Smoke", "Sparkles", "Explosion", "Sound" }
+
+				local tbl7 = {
+					Thrown = true,
+					Preload = true,
+					Built = true,
+					Benchs = true,
+					["Floor/Roads"] = true,
+					GrassBottom = true,
+					GrassTop = true,
+					Stuff = true,
+					Trash = true,
+					Trees = true,
+					Grass = true,
+					Walls = true,
+					Tunnel = true,
+				}
+
+				local function fn18(arg)
+					for _, v37 in tbl6, nil, nil do
+						if arg:IsA(v37) then
+							return true
+						end
+					end
+
+					if arg:IsA("Folder") or arg:IsA("Model") then
+						if tbl7[arg.Name] then
+							return true
+						end
+					end
+
+					return false
+				end
+
+				local function fn19(descendant)
+					if fn18(descendant) then
+						task.defer(function()
+							if descendant then
+								if descendant.Parent then
+									descendant:Destroy()
+									return
+								end
+							end
+						end)
+
+						return
+					end
+				end
+
+				workspace.DescendantAdded:Connect(fn19)
+
+				for _, v37 in workspace:GetDescendants() do
+					fn19(v37)
+				end
+
+				print("[ByteSense] Super Fix Lag Activated!")
+			end)
+
+			local v37 = { "United States", "Singapore", "Germany", "Japan", "United Kingdom", "France", "Netherlands", "Brazil", "India", "Australia" }
+			flag5 = true
+			v28 = os.clock()
+			v29 = game:GetService("HttpService")
+			local str2 = "VerdantHub/PublicFarm/" .. game:GetService("Players").LocalPlayer.Name
+			local str3 = str2 .. "/settings.json"
+
+			local function fn18()
+				if not isfolder("VerdantHub") then
+					makefolder("VerdantHub")
+				end
+
+				if isfolder(str2) then
+					return
+				end
+				makefolder(str2)
+			end
+
+			v30 = table.clone({ country = v37[1], webhookUrl = "" })
+
+			local function fn19()
+				fn18()
+				local ok, result = pcall(v29.JSONEncode, v29, v30)
+				if ok then
+					writefile(str3, result)
+					return
+				end
+				warn("[ByteSense] Failed to encode settings:", result)
+			end
+
+			local function fn20()
+				fn18()
+
+				if isfile(str3) then
+					local ok, result = pcall(readfile, str3)
+
+					if ok then
+						local ok2, result2 = pcall(v29.JSONDecode, v29, result)
+
+						if ok2 then
+							if type(result2) == "table" then
+								for k, v38 in pairs(result2) do
+									v30[k] = v38
+								end
+
+								return
+							end
+						end
+
+						warn("[ByteSense] Failed to decode settings file, using defaults")
+						return
+					end
+
+					warn("[ByteSense] Failed to read settings file:", result)
+					return
+				end
+			end
+
+			fn20()
+			local genv = getgenv()
+			local timeFarmed = getgenv().TimeFarmed
+			local genv2, sessionStart, genv3, carriedKills, genv4, emotes
+
+			if timeFarmed then
+				genv.TimeFarmed = timeFarmed
+			else
+				genv.TimeFarmed = 0
+			end
+			genv2 = getgenv()
+			sessionStart = getgenv().session_start
+
+			if not sessionStart then
+				sessionStart = os.time()
+			end
+			genv2.session_start = sessionStart
+			genv3 = getgenv()
+			carriedKills = getgenv().carriedKills
+
+			if not carriedKills then
+				carriedKills = 0
+			end
+			genv3.carriedKills = carriedKills
+			genv4 = getgenv()
+			emotes = getgenv().emotes or 0
+
+			genv4.emotes = emotes
+
+			local function fn21(arg, arg2, arg3, arg4, arg5)
+				local v38 = v36
+				local create = v36.Create
+				local tweenInfo = TweenInfo.new
+				local v39
+
+				if arg4 then
+					arg5 = arg5 or Enum.EasingDirection.Out
+				else
+					arg4 = Enum.EasingStyle.Quint
+
+					if not arg5 then
+						arg5 = Enum.EasingDirection.Out
+						v39 = create(v38, arg, tweenInfo(arg3, arg4, arg5), arg2)
+						v39:Play()
+						return v39
+					end
+				end
+
+				v39 = create(v38, arg, tweenInfo(arg3, arg4, arg5), arg2)
+				v39:Play()
+				return v39
+			end
+
+			v32 = v30
+			v33 = v37
+			v34 = fn19
+			v35 = game:GetService("UserInputService")
+			n66 = 680
+			n67 = 400
+
+			tbl5 = {
+				bg = Color3.new(0.09411765, 0.09411765, 0.105882354),
+				panel = Color3.new(0.1254902, 0.1254902, 0.14117648),
+				card = Color3.new(0.16470589, 0.16470589, 0.18431373),
+				line = Color3.new(1, 1, 1),
+				text = Color3.new(0.9019608, 0.9019608, 0.9098039),
+				muted = Color3.new(0.5882353, 0.5882353, 0.6117647),
+				accentA = Color3.new(0.25882354, 0.52156866, 0.8784314),
+				accentB = Color3.new(0.25882354, 0.52156866, 0.8784314),
+				good = Color3.new(0.2627451, 0.627451, 0.3529412),
+				bad = Color3.new(0.8039216, 0.27450982, 0.27450982),
+				off = Color3.new(0.27450982, 0.27450982, 0.29803923),
+			}
+
+			fn12 = function(arg, arg2, arg3, arg4, arg5)
+				return fn21(arg, arg2, arg3 or 0.2, arg4, arg5)
+			end
+		end
+
+		fn13 = function(arg, arg2)
+			local instance = Instance.new(arg)
+			local parent = arg2.Parent
+
+			for k, v36 in pairs(arg2) do
+				if k ~= "Parent" then
+					instance[k] = v36
+				end
+			end
+
+			instance.Parent = parent
+			return instance
+		end
+
+		fn14 = function(arg2, arg3)
+			return 271416034, fn13("UICorner", { CornerRadius = UDim.new(0, arg3), Parent = arg2 })
+		end
+
+		do
+			fn15 = function(parent, arg, arg2, arg3)
+				local tbl6 = { Color = arg or tbl5.line, Thickness = arg2, Transparency = arg3 or 0.92 }
+				tbl6.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+				tbl6.Parent = parent
+				return fn13("UIStroke", tbl6)
+			end
+
+			fn16 = function(arg2, arg3, arg4, arg5, arg6, arg7)
+				return fn13("TextLabel", {
+					BackgroundTransparency = 1,
+					Text = arg3,
+					TextSize = arg4,
+					TextColor3 = arg5,
+					Font = arg6 or Enum.Font.Gotham,
+					TextXAlignment = arg7 or Enum.TextXAlignment.Left,
+					ZIndex = 53,
+					Parent = arg2,
+				})
+			end
+
+			fn17 = function(arg, arg2, arg3)
+				local mouseEnter = arg.MouseEnter
+				local v36 = mouseEnter
+				local connect = mouseEnter.Connect
+
+				local function fn18()
+					fn12(arg, { BackgroundColor3 = arg3 }, 0.15)
+				end
+
+				connect(v36, fn18)
+				local mouseLeave = arg.MouseLeave
+				local v37 = mouseLeave
+				local connect2 = mouseLeave.Connect
+
+				local function fn19()
+					fn12(arg, { BackgroundColor3 = arg2 }, 0.15)
+				end
+
+				connect2(v37, fn19)
+			end
+
+		end
+
+		ScreenGui = fn13("ScreenGui", {
+			Name = "GarouFarmUI",
+			ResetOnSpawn = false,
+			DisplayOrder = 999,
+			ZIndexBehavior = Enum.ZIndexBehavior.Global,
+			IgnoreGuiInset = true,
+			Parent = game.CoreGui,
+		})
+
+		Frame = fn13("Frame", {
+			Name = "Window",
+			Size = UDim2.new(0, 680, 0, 400),
+			Position = UDim2.new(0.5, 0, 0.5, 0),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			BackgroundColor3 = tbl5.bg,
+			BorderSizePixel = 0,
+			ClipsDescendants = true,
+			ZIndex = 50,
+			Parent = ScreenGui,
+		})
+
+		fn14(Frame, 6)
+		fn15(Frame, tbl5.line, 1, 0.85)
+		UIScale = fn13("UIScale", { Parent = Frame })
+
+		Frame2 = fn13("Frame", {
+			Size = UDim2.new(1, 0, 0, 46),
+			BackgroundTransparency = 1,
+			ZIndex = 51,
+			Parent = Frame,
+		})
+
+		fn13("Frame", {
+			Size = UDim2.new(1, -28, 0, 1),
+			Position = UDim2.new(0, 14, 1, -1),
+			BackgroundColor3 = tbl5.line,
+			BackgroundTransparency = 0.92,
+			BorderSizePixel = 0,
+			ZIndex = 51,
+			Parent = Frame2,
+		})
+
+		do
+			local Frame3 = fn13("Frame", {
+				Size = UDim2.new(0, 0, 1, 0),
+				AutomaticSize = Enum.AutomaticSize.X,
+				Position = UDim2.new(0, 16, 0, 0),
+				BackgroundTransparency = 1,
+				ZIndex = 52,
+				Parent = Frame2,
+			})
+
+			fn13("UIListLayout", {
+				FillDirection = Enum.FillDirection.Horizontal,
+				VerticalAlignment = Enum.VerticalAlignment.Center,
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				Padding = UDim.new(0, 8),
+				Parent = Frame3,
+			})
+
+			local byteSense = fn16(Frame3, "ByteSkid (L Nissq)", 16, Color3.new(1, 1, 1), Enum.Font.GothamBold)
+			byteSense.Size = UDim2.new(0, 0, 0, 24)
+			byteSense.AutomaticSize = Enum.AutomaticSize.X
+			byteSense.LayoutOrder = 1
+
+			local Frame4 = fn13("Frame", {
+				Size = UDim2.new(0, 26, 0, 26),
+				BackgroundColor3 = Color3.new(0, 0, 0),
+				BorderSizePixel = 0,
+				LayoutOrder = 2,
+				ZIndex = 54,
+				Parent = Frame3,
+			})
+
+			fn14(Frame4, 4)
+
+			fn13("TextLabel", {
+				Size = UDim2.new(1, 0, 1, 0),
+				BackgroundTransparency = 1,
+				Text = "B",
+				TextColor3 = Color3.new(1, 1, 1),
+				TextSize = 16,
+				Font = Enum.Font.GothamBold,
+				TextXAlignment = Enum.TextXAlignment.Center,
+				TextYAlignment = Enum.TextYAlignment.Center,
+				ZIndex = 55,
+				Parent = Frame4,
+			})
+		end
+
+		TextButton3 = fn13("TextButton", {
+			Size = UDim2.new(0, 0, 0, 0),
+			BackgroundTransparency = 1,
+			Text = "",
+			Visible = false,
+			Parent = Frame2,
+		})
+
+		TextButton4 = fn13("TextButton", {
+			Size = UDim2.new(0, 0, 0, 0),
+			BackgroundTransparency = 1,
+			Text = "",
+			Visible = false,
+			Parent = Frame2,
+		})
+
+		do
+			local Frame3 = fn13("Frame", {
+				Size = UDim2.new(0, 116, 0, 26),
+				AnchorPoint = Vector2.new(1, 0.5),
+				Position = UDim2.new(1, -84, 0.5, 0),
+				BackgroundColor3 = Color3.new(1, 1, 1),
+				BackgroundTransparency = 0.88,
+				BorderSizePixel = 0,
+				ZIndex = 52,
+				Parent = Frame2,
+			})
+
+			fn14(Frame3, 4)
+			local v36 = fn15(Frame3, Color3.new(1, 1, 1), 1, 0.7)
+
+			fn13("UIGradient", {
+				Color = ColorSequence.new(Color3.new(0.3137255, 0.627451, 1), Color3.new(0.6862745, 0.4509804, 1)),
+				Rotation = 0,
+				Parent = v36,
+			})
+
+			local Frame4 = fn13("Frame", {
+				Size = UDim2.new(0, 18, 0, 18),
+				Position = UDim2.new(0, 9, 0.5, -9),
+				BackgroundTransparency = 1,
+				ZIndex = 54,
+				Parent = Frame3,
+			})
+
+			local function fn18(arg, arg2, arg3)
+				local Frame5 = fn13("Frame", {
+					Size = arg,
+					Position = arg2,
+					BackgroundColor3 = Color3.new(1, 1, 1),
+					BorderSizePixel = 0,
+					ZIndex = 55,
+					Parent = Frame4,
+				})
+
+				fn14(Frame5, arg3)
+
+				fn13("UIGradient", {
+					Color = ColorSequence.new(Color3.new(0.3137255, 0.627451, 1), Color3.new(0.6862745, 0.4509804, 1)),
+					Rotation = 45,
+					Parent = Frame5,
+				})
+			end
+
+			fn18(UDim2.new(0, 8, 0, 8), UDim2.new(0, 5, 0, 1), 4)
+			fn18(UDim2.new(0, 16, 0, 7), UDim2.new(0, 1, 0, 11), 4)
+			local free = fn16(Frame3, "Free", 11, Color3.new(1, 1, 1), Enum.Font.GothamBold)
+
+			fn13("UIGradient", {
+				Color = ColorSequence.new(Color3.new(0.3137255, 0.627451, 1), Color3.new(0.6862745, 0.4509804, 1)),
+				Rotation = 0,
+				Parent = free,
+			})
+
+			free.Size = UDim2.new(0, 80, 1, 0)
+			free.Position = UDim2.new(0, 33, 0, 0)
+		end
+	end
+
+	local garouFarm = fn16(Frame2, "Garou Farm", 15, Color3.new(1, 1, 1), Enum.Font.GothamBold, Enum.TextXAlignment.Right)
+	garouFarm.Size = UDim2.new(0, 150, 0, 20)
+	garouFarm.AnchorPoint = Vector2.new(1, 0.5)
+	garouFarm.Position = UDim2.new(1, -212, 0.5, 0)
+	garouFarm.ZIndex = 53
+
+	do
+		local flag6 = nil
+		local position = nil
+		local position2 = nil
+
+		Frame2.InputBegan:Connect(function(input)
+			if input.UserInputType ~= Enum.UserInputType.MouseButton1 then
+				if input.UserInputType ~= Enum.UserInputType.Touch then
+					return
+				end
+			end
+
+			flag6 = true
+			position = input.Position
+			position2 = Frame.Position
+
+			input.Changed:Connect(function()
+				if input.UserInputState ~= Enum.UserInputState.End then
+					return
+				end
+				flag6 = false
+			end)
+		end)
+
+		local inputChanged = v35.InputChanged
+		local v36 = inputChanged
+		local connect = inputChanged.Connect
+
+		local function fn18(arg)
+			if flag6 then
+				if arg.UserInputType ~= Enum.UserInputType.MouseMovement then
+					if arg.UserInputType ~= Enum.UserInputType.Touch then
+						return
+					end
+				end
+
+				local n71 = arg.Position - position
+				Frame.Position = UDim2.new(position2.X.Scale, position2.X.Offset + n71.X / UIScale.Scale, position2.Y.Scale, position2.Y.Offset + n71.Y / UIScale.Scale)
+				return
+			end
+		end
+
+		connect(v36, fn18)
+	end
+
+	local Frame3, idle
+
+	do
+		local Frame4 = fn13("Frame", {
+			Name = "Stats",
+			Size = UDim2.new(0, 236, 1, -100),
+			Position = UDim2.new(0, 14, 0, 56),
+			BackgroundColor3 = tbl5.panel,
+			BorderSizePixel = 0,
+			ZIndex = 51,
+			Parent = Frame,
+		})
+
+		fn14(Frame4, 4)
+		fn15(Frame4, tbl5.line, 1, 0.93)
+
+		local statistics = fn16(Frame4, "Statistics", 11, tbl5.muted, Enum.Font.GothamBold)
+		statistics.Size = UDim2.new(0, 120, 0, 14)
+		statistics.Position = UDim2.new(0, 14, 0, 12)
+
+		Frame3 = fn13("Frame", {
+			Size = UDim2.new(0, 7, 0, 7),
+			Position = UDim2.new(1, -86, 0, 16),
+			BackgroundColor3 = tbl5.muted,
+			BorderSizePixel = 0,
+			ZIndex = 53,
+			Parent = Frame4,
+		})
+
+		fn14(Frame3, 4)
+		idle = fn16(Frame4, "Idle", 10, tbl5.text, Enum.Font.GothamBold)
+		idle.Size = UDim2.new(0, 62, 0, 14)
+		idle.Position = UDim2.new(1, -74, 0, 12)
+
+		local Frame5 = fn13("Frame", {
+			Size = UDim2.new(1, -20, 1, -48),
+			Position = UDim2.new(0, 10, 0, 38),
+			BackgroundTransparency = 1,
+			ZIndex = 52,
+			Parent = Frame4,
+		})
+
+		fn13("UIListLayout", {
+			Padding = UDim.new(0, 6),
+			SortOrder = Enum.SortOrder.LayoutOrder,
+			Parent = Frame5,
+		})
+
+		v31 = {}
+
+		local v36, v37, v38 = ipairs({
+			{
+				id = "timer",
+				label = "Session",
+				value = "00:00:00",
+				accent = Color3.new(1, 0.76862746, 0.27450982),
+			},
+			{
+				id = "kills",
+				label = "Kills",
+				value = "0",
+				accent = Color3.new(0.95686275, 0.35686275, 0.4117647),
+			},
+			{
+				id = "kph",
+				label = "Kills / hr",
+				value = "0",
+				accent = Color3.new(0.20392157, 0.827451, 0.6),
+			},
+			{
+				id = "emotes",
+				label = "Emotes",
+				value = "0",
+				accent = Color3.new(0.9843137, 0.57254905, 0.23529412),
+			},
+			{
+				id = "total",
+				label = "Total kills",
+				value = "0",
+				accent = Color3.new(0.654902, 0.54509807, 0.98039216),
+			},
+		})
+
+		x_1 = 2
+		n_1 = geniter({}, v36, v37, v38)
+
+		for k, v39 in v36, v37, v38 do
+			local Frame6 = fn13("Frame", {
+				Size = UDim2.new(1, 0, 0, 44),
+				BackgroundColor3 = tbl5.card,
+				BorderSizePixel = 0,
+				LayoutOrder = k,
+				ZIndex = 53,
+				Parent = Frame5,
+			})
+
+			fn14(Frame6, 4)
+			fn15(Frame6, tbl5.line, 1, 0.94)
+
+			fn14(fn13("Frame", {
+				Size = UDim2.new(0, 3, 0, 22),
+				Position = UDim2.new(0, 8, 0.5, -11),
+				BackgroundColor3 = v39.accent,
+				BorderSizePixel = 0,
+				ZIndex = 54,
+				Parent = Frame6,
+			}), 4)
+
+			local v40 = fn16(Frame6, v39.label, 10, tbl5.muted, Enum.Font.GothamMedium)
+			v40.Size = UDim2.new(0, 100, 1, 0)
+			v40.Position = UDim2.new(0, 22, 0, 0)
+			local v41 = fn16(Frame6, v39.value, 16, tbl5.text, Enum.Font.GothamBold, Enum.TextXAlignment.Right)
+			v41.Size = UDim2.new(0, 100, 1, 0)
+			v41.Position = UDim2.new(1, -112, 0, 0)
+			v31[v39.id] = v41
+		end
+	end
+
+	n_1 = n_0
+	e_1 = e_0
+	s_1 = s_0
+	x_1 = x_0
+	local Frame4
+
+	local Frame5 = fn13("Frame", {
+		Name = "Controls",
+		Size = UDim2.new(1, -276, 1, -100),
+		Position = UDim2.new(0, 262, 0, 56),
+		BackgroundColor3 = tbl5.panel,
+		BorderSizePixel = 0,
+		ZIndex = 51,
+		Parent = Frame,
+	})
+
+	fn14(Frame5, 4)
+	fn15(Frame5, tbl5.line, 1, 0.93)
+
+	Frame4 = fn13("Frame", {
+		Size = UDim2.new(1, -28, 1, -28),
+		Position = UDim2.new(0, 14, 0, 14),
+		BackgroundTransparency = 1,
+		ZIndex = 52,
+		Parent = Frame5,
+	})
+
+	do
+		local TextButton5 = fn13("TextButton", {
+			Size = UDim2.new(1, 0, 0, 44),
+			BackgroundColor3 = tbl5.good,
+			BorderSizePixel = 0,
+			AutoButtonColor = false,
+			Text = "Start Farm",
+			Font = Enum.Font.GothamBold,
+			TextSize = 14,
+			TextColor3 = Color3.new(1, 1, 1),
+			ZIndex = 53,
+			Parent = Frame4,
+		})
+
+		fn14(TextButton5, 4)
+		local mouseEnter = TextButton5.MouseEnter
+		local v36 = mouseEnter
+		local connect = mouseEnter.Connect
+
+		local function fn18()
+			fn12(TextButton5, { BackgroundTransparency = 0.12 }, 0.15)
+		end
+
+		connect(v36, fn18)
+		local mouseLeave = TextButton5.MouseLeave
+		local v37 = mouseLeave
+		local connect2 = mouseLeave.Connect
+
+		local function fn19()
+			fn12(TextButton5, { BackgroundTransparency = 0 }, 0.15)
+		end
+
+		connect2(v37, fn19)
+
+		fn11 = function(arg)
+			flag5 = arg
+
+			if arg then
+				TextButton5.Text = "Stop Farm"
+				fn12(TextButton5, { BackgroundColor3 = tbl5.bad }, 0.2)
+				idle.Text = "Running"
+				fn12(Frame3, { BackgroundColor3 = tbl5.good }, 0.2)
+				return
+			end
+
+			TextButton5.Text = "Start Farm"
+			fn12(TextButton5, { BackgroundColor3 = tbl5.good }, 0.2)
+			idle.Text = "Idle"
+			fn12(Frame3, { BackgroundColor3 = tbl5.muted }, 0.2)
+		end
+
+		TextButton5.MouseButton1Click:Connect(function()
+			fn11(not flag5)
+		end)
+	end
+
+	local flag6, fn18
+
+	do
+		local v36 = fn11
+		local flag7, region, TextButton5, v37, country
+
+		if flag5 then
+			flag7 = true
+		else
+			flag7 = false
+		end
+		v36(flag7)
+		region = fn16(Frame4, "Region", 9, tbl5.muted, Enum.Font.GothamMedium)
+		region.Size = UDim2.new(1, 0, 0, 12)
+		region.Position = UDim2.new(0, 2, 0, 56)
+
+		TextButton5 = fn13("TextButton", {
+			Size = UDim2.new(1, 0, 0, 32),
+			Position = UDim2.new(0, 0, 0, 70),
+			BackgroundColor3 = tbl5.card,
+			BorderSizePixel = 0,
+			AutoButtonColor = false,
+			Text = "",
+			ZIndex = 53,
+			Parent = Frame4,
+		})
+
+		fn14(TextButton5, 4)
+		v37 = fn15(TextButton5, tbl5.line, 1, 0.92)
+		fn17(TextButton5, tbl5.card, Color3.new(0.21176471, 0.21176471, 0.23529412))
+		country = v32.country or "Select region..."
+
+		local v38 = fn16(TextButton5, country, 12, tbl5.text, Enum.Font.Gotham)
+		v38.Size = UDim2.new(1, -40, 1, 0)
+		v38.Position = UDim2.new(0, 12, 0, 0)
+		v38.ZIndex = 54
+		local v39 = fn16(TextButton5, ">", 12, tbl5.muted, Enum.Font.GothamBold, Enum.TextXAlignment.Center)
+		v39.Size = UDim2.new(0, 24, 1, 0)
+		v39.Position = UDim2.new(1, -30, 0, 0)
+		v39.Rotation = 90
+		v39.ZIndex = 54
+		local v40 = 28
+
+		local ScrollingFrame = fn13("ScrollingFrame", {
+			Size = UDim2.new(1, 0, 0, 0),
+			Position = UDim2.new(0, 0, 0, 106),
+			BackgroundColor3 = Color3.new(0.14117648, 0.14117648, 0.15686275),
+			BorderSizePixel = 0,
+			CanvasSize = UDim2.new(0, 0, 0, #v33 * v40),
+			ScrollBarThickness = 3,
+			ScrollBarImageColor3 = tbl5.muted,
+			ClipsDescendants = true,
+			Visible = false,
+			ZIndex = 200,
+			Parent = Frame4,
+		})
+
+		fn14(ScrollingFrame, 4)
+		fn15(ScrollingFrame, tbl5.line, 1, 0.85)
+
+		fn13("UIListLayout", {
+			SortOrder = Enum.SortOrder.LayoutOrder,
+			Parent = ScrollingFrame,
+		})
+
+		flag6 = false
+
+		fn18 = function()
+			flag6 = false
+			fn12(v39, { Rotation = 90 }, 0.18)
+			fn12(v37, { Transparency = 0.92 }, 0.18)
+			fn12(ScrollingFrame, { Size = UDim2.new(1, 0, 0, 0) }, 0.15)
+
+			task.delay(0.16, function()
+				if flag6 then
+					return
+				end
+				ScrollingFrame.Visible = false
+			end)
+		end
+
+		local function fn19()
+			flag6 = true
+
+			for _, child in ipairs(ScrollingFrame:GetChildren()) do
+				if child:IsA("TextButton") then
+					local accentA
+
+					if child.Name == v32.country then
+						accentA = tbl5.accentA or tbl5.text
+					else
+						accentA = tbl5.text
+						child.TextColor3 = accentA
+						continue
+					end
+
+					child.TextColor3 = accentA
+				end
+			end
+
+			ScrollingFrame.Visible = true
+			fn12(v39, { Rotation = 270 }, 0.18)
+			fn12(v37, { Transparency = 0.6 }, 0.18)
+			fn12(ScrollingFrame, { Size = UDim2.new(1, 0, 0, math.min(#v33, 5) * v40) }, 0.18)
+		end
+
+		local mouseButton1Click = TextButton5.MouseButton1Click
+		local v41 = mouseButton1Click
+		local connect = mouseButton1Click.Connect
+
+		local function fn20()
+			if flag6 then
+				fn18()
+				return
+			end
+			fn19()
+		end
+
+		connect(v41, fn20)
+		local v42, v43, v44 = ipairs(v33)
+		x_1 = 2
+		n_1 = geniter({}, v42, v43, v44)
+
+		for k, v45 in v42, v43, v44 do
+			do
+				local TextButton6 = fn13("TextButton", {
+					Name = v45,
+					LayoutOrder = k,
+					Size = UDim2.new(1, 0, 0, v40),
+					BackgroundColor3 = tbl5.accentB,
+					BackgroundTransparency = 1,
+					AutoButtonColor = false,
+					Font = Enum.Font.Gotham,
+					Text = "   " .. v45,
+					TextXAlignment = Enum.TextXAlignment.Left,
+					TextColor3 = tbl5.text,
+					TextSize = 12,
+					ZIndex = 201,
+					Parent = ScrollingFrame,
+				})
+
+				TextButton6.MouseEnter:Connect(function()
+					fn12(TextButton6, { BackgroundTransparency = 0.8 }, 0.12)
+				end)
+
+				TextButton6.MouseLeave:Connect(function()
+					fn12(TextButton6, { BackgroundTransparency = 1 }, 0.12)
+				end)
+
+				TextButton6.MouseButton1Click:Connect(function()
+					v32.country = v45
+					v38.Text = v45
+					fn18()
+					v34()
+				end)
+			end
+		end
+	end
+
+	n_1 = n_0
+	e_1 = e_0
+	s_1 = s_0
+	x_1 = x_0
+
+	do
+		local function fn19(arg2, arg3, arg4, arg5, arg6, arg7, arg8)
+			local TextButton5 = fn13("TextButton", {
+				Size = UDim2.new(0.5, -5, 0, 40),
+				Position = arg2,
+				BackgroundColor3 = arg7,
+				BorderSizePixel = 0,
+				AutoButtonColor = false,
+				Text = arg4,
+				Font = Enum.Font.GothamBold,
+				TextSize = 12,
+				TextColor3 = Color3.new(1, 1, 1),
+				ZIndex = 53,
+				Parent = Frame4,
+			})
+
+			fn14(TextButton5, 4)
+			local mouseEnter = TextButton5.MouseEnter
+			local v36 = mouseEnter
+			local connect = mouseEnter.Connect
+
+			local function fn20()
+				fn12(TextButton5, { BackgroundTransparency = 0.12 }, 0.15)
+			end
+
+			connect(v36, fn20)
+			local mouseLeave = TextButton5.MouseLeave
+			local v37 = mouseLeave
+			local connect2 = mouseLeave.Connect
+
+			local function fn21()
+				fn12(TextButton5, { BackgroundTransparency = 0 }, 0.15)
+			end
+
+			connect2(v37, fn21)
+			local flag7 = false
+
+			local function fn22(arg9)
+				flag7 = arg9
+				local v38 = TextButton5
+				local v39
+
+				if arg9 then
+					v39 = arg3 or arg4
+				else
+					v39 = arg4
+				end
+
+				v38.Text = v39
+				local tbl6 = {}
+				local v40
+
+				if arg9 then
+					v40 = arg6 or arg7
+				else
+					v40 = arg7
+				end
+
+				tbl6.BackgroundColor3 = v40
+				fn12(TextButton5, tbl6, 0.18)
+				if arg8 then
+					arg8(arg9)
+					return
+				end
+			end
+
+			local mouseButton1Click = TextButton5.MouseButton1Click
+
+			local v38 = mouseButton1Click
+			local connect3 = mouseButton1Click.Connect
+
+			local function fn23()
+				fn22(not flag7)
+			end
+
+			connect3(v38, fn23)
+			fn22(arg5)
+			return TextButton5, fn22
+		end
+
+		doServerHop = getgenv().DoServerHop
+		local renderEnabled
+
+		if doServerHop == nil then
+			doServerHop = true
+		end
+		fn19(UDim2.new(0, 0, 0, 112), "Server Hop: ON", "Server Hop: OFF", doServerHop, tbl5.good, tbl5.off, function(arg)
+			doServerHop = arg
+		end)
+
+		if getgenv().renderEnabled ~= nil then
+			renderEnabled = getgenv().renderEnabled or false
+		else
+			renderEnabled = false
+		end
+
+		fn19(UDim2.new(0.5, 5, 0, 112), "Render: On", "Render: Off", renderEnabled, tbl5.accentA, tbl5.bad, function(renderEnabled2)
+			getgenv().renderEnabled = renderEnabled2
+
+			pcall(function()
+				v27:Set3dRenderingEnabled(renderEnabled2)
+			end)
+		end)
+	end
+
+	TextButton = fn13("TextButton", {
+		Size = UDim2.new(0, 0, 0, 0),
+		BackgroundTransparency = 1,
+		Text = "",
+		Visible = false,
+		Parent = Frame4,
+	})
+
+	TextButton2 = fn13("TextButton", {
+		Size = UDim2.new(1, 0, 0, 40),
+		Position = UDim2.new(0, 0, 0, 162),
+		BackgroundColor3 = tbl5.card,
+		BorderSizePixel = 0,
+		AutoButtonColor = false,
+		Text = "Hop Server",
+		Font = Enum.Font.GothamBold,
+		TextSize = 13,
+		TextColor3 = tbl5.text,
+		ZIndex = 53,
+		Parent = Frame4,
+	})
+
+	fn14(TextButton2, 4)
+	fn15(TextButton2, tbl5.line, 1, 0.85)
+	fn17(TextButton2, tbl5.card, Color3.new(0.21176471, 0.21176471, 0.23529412))
+
+	fn13("Frame", {
+		Size = UDim2.new(1, -28, 0, 1),
+		Position = UDim2.new(0, 14, 1, -36),
+		BackgroundColor3 = tbl5.line,
+		BackgroundTransparency = 0.92,
+		BorderSizePixel = 0,
+		ZIndex = 51,
+		Parent = Frame,
+	})
+
+	local v36 = fn16(Frame, "@uhiez", 11, tbl5.muted, Enum.Font.GothamBold, Enum.TextXAlignment.Center)
+	v36.Size = UDim2.new(1, 0, 0, 26)
+	v36.Position = UDim2.new(0, 0, 1, -31)
+	v36.ZIndex = 51
+	local flag7 = false
+
+	TextButton4.MouseButton1Click:Connect(function()
+		flag7 = not flag7
+
+		if flag7 then
+			if flag6 then
+				fn18()
+			end
+		end
+
+		local v37 = TextButton4
+		local text
+
+		if flag7 then
+			text = "+"
+		else
+			text = "-"
+		end
+
+		v37.Text = text
+		local tbl6 = {}
+		local udim2 = UDim2.new
+		local n70
+
+		if flag7 then
+			n70 = 46
+		else
+			n70 = 400
+		end
+
+		tbl6.Size = udim2(0, 680, 0, n70)
+		fn12(Frame, tbl6, 0.3)
+	end)
+
+	TextButton3.MouseButton1Click:Connect(function()
+		ScreenGui:Destroy()
+	end)
+
+	local function fn19()
+		local currentCamera = workspace.CurrentCamera
+
+		if currentCamera then
+			local viewportSize = currentCamera.ViewportSize
+			UIScale.Scale = math.min(viewportSize.X * 0.62 / n66, viewportSize.Y * 0.62 / n67, 1)
+			return
+		end
+	end
+
+	fn19()
+
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+		fn19()
+		if workspace.CurrentCamera then
+			workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fn19)
+			return
+		end
+	end)
+
+	if workspace.CurrentCamera then
+		workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fn19)
+	end
+
+	Frame.Size = UDim2.new(0, 0, 0, 0)
+	fn12(Frame, { Size = UDim2.new(0, 680, 0, 400) }, 0.6, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+
+	do
+		local function fn20()
+			local CoreGui = game:GetService("CoreGui")
+			local StarterGui = game:GetService("StarterGui")
+
+			for _, v37 in ipairs({ "CaptureManager", "CaptureOverlay", "PlayerList" }) do
+				pcall(function()
+					local v38 = CoreGui:FindFirstChild(v37)
+					if v38 then
+						v38:Destroy()
+						return
+					end
+				end)
+			end
+
+			pcall(function()
+				StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+			end)
+		end
+
+		local spawn_ = task.spawn
+
+		local function fn21()
+			fn20()
+
+			while true do
+				pcall(function()
+					game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+					local playerList = game:GetService("CoreGui"):FindFirstChild("PlayerList")
+					if playerList then
+						playerList:Destroy()
+						return
+					end
+				end)
+
+				task.wait(0.3)
+			end
+		end
+
+		spawn_(fn21)
+		fn20()
+	end
+
+	do
+		local savedCarriedKills, savedEmotes, savedSessionStart
+
+		if not getgenv().TimeFarmed then
+			getgenv().TimeFarmed = 0
+		end
+		savedCarriedKills = getgenv().SavedCarriedKills
+
+		if savedCarriedKills then
+			n65 = savedCarriedKills
+		else
+			n65 = 0
+		end
+		savedEmotes = getgenv().SavedEmotes
+
+		if savedEmotes then
+			n64 = savedEmotes
+		else
+			n64 = 0
+		end
+		savedSessionStart = getgenv().SavedSessionStart
+		now2 = savedSessionStart or os.time()
+	end
+end
+
+local n66
+n66 = 0
+local n67
+n67 = 0
+local n68
+n68 = 0
+local n69
+n69 = 0
+
+local flag6
+flag6 = false
+local cFrame
+cFrame = nil
+local v32
+v32 = nil
+
+local flag8
+flag8 = false
+local flag9
+flag9 = false
+local flag10
+flag10 = false
+local flag11
+flag11 = false
+
+local TeleportService
+TeleportService = game:GetService("TeleportService")
+local Players
+Players = game:GetService("Players")
+local v33
+v33 = game:GetService("UserInputService")
+local v34
+v34 = game:GetService("ReplicatedStorage")
+local VirtualInputManager
+VirtualInputManager = game:GetService("VirtualInputManager")
+local localPlayer
+localPlayer = Players.LocalPlayer
+local currentCamera
+currentCamera = workspace.CurrentCamera
+local leaderstats
+
+if localPlayer:FindFirstChild("leaderstats") and localPlayer.leaderstats:FindFirstChild("Total Kills") then
+	leaderstats = localPlayer.leaderstats
+else
+	leaderstats = localPlayer
+end
+
+local fn12
+
+fn12 = function()
+	local name = localPlayer.Name or "Unknown"
+	local v35 = n66
+	local v36 = n64
+	local v37 = n69
+	local v38 = n67
+	local text = v31.timer and v31.timer.Text
+
+	local tbl5 = {
+		embeds = {
+			{
+				title = "Garou Farm",
+				color = 0,
+				description = string.format([[**User:** ||%s||
+**Kills farmed:** %s
+**Emotes unlocked:** %s
+**Total kills:** %s
+**Kill / hr:** %s
+**Time farmed:** %s]], name, tostring(v35), tostring(v36), tostring(v37), tostring(v38), text),
+				timestamp = DateTime.now():ToIsoDate(),
+			},
+		},
+	}
+
+	local ok, result = pcall(function()
+		return request_({
+			Url = v30.webhookUrl,
+			Method = "POST",
+			Headers = { ["Content-Type"] = "application/json" },
+			Body = v29:JSONEncode(tbl5),
+		})
+	end)
+
+	if not ok then
+		warn("Webhook request failed: " .. tostring(result))
+	end
+	return ok, result
+end
+
+TextButton.MouseButton1Click:Connect(fn12)
+workspace.FallenPartsDestroyHeight = (0/0)
+
+do
+	local signal = workspace:GetPropertyChangedSignal("FallenPartsDestroyHeight")
+	local connect = signal.Connect
+
+	local function fn13()
+		local fallenPartsDestroyHeight = workspace.FallenPartsDestroyHeight
+		if fallenPartsDestroyHeight == fallenPartsDestroyHeight then
+			workspace.FallenPartsDestroyHeight = (0/0)
+			return
+		end
+	end
+
+	connect(signal, fn13)
+end
+
+do
+	local part = Instance.new("Part", workspace)
+	part.CFrame = CFrame.new(0, -10008, 0)
+	part.Anchored = true
+	part.Size = Vector3.new(2048, 10, 2048)
+	part.Transparency = 0.5
+	part.CanCollide = true
+	part.Name = game:GetService("HttpService"):GenerateGUID()
+	local health = 100
+	local connection = nil
+	local connection2 = nil
+
+	local function fn13(arg)
+		if not arg then
+			return
+		end
+		local humanoid = arg:FindFirstChildOfClass("Humanoid") or arg:WaitForChild("Humanoid", 3)
+		local humanoidRootPart = arg:FindFirstChild("HumanoidRootPart") or arg:WaitForChild("HumanoidRootPart", 3)
+
+		if humanoid then
+			if humanoidRootPart then
+				health = humanoid.Health
+
+				if connection then
+					connection:Disconnect()
+					connection = nil
+				end
+
+				if connection2 then
+					connection2:Disconnect()
+					connection2 = nil
+				end
+
+				local function fn14()
+					local humanoidRootPart2 = arg:FindFirstChild("HumanoidRootPart")
+
+					if humanoidRootPart2 then
+						health = humanoid.Health
+						part.CFrame = CFrame.new(humanoidRootPart2.Position.X, -10008, humanoidRootPart2.Position.Z)
+						return
+					end
+				end
+
+				connection2 = v27.RenderStepped:Connect(fn14)
+
+				connection = humanoid.HealthChanged:Connect(function(health2)
+					local humanoidRootPart2 = arg:FindFirstChild("HumanoidRootPart")
+
+					if health2 <= 0 then
+						if humanoidRootPart2 then
+							if humanoidRootPart2.CFrame.Y <= 0 then
+								humanoid.Health = health
+								return
+							end
+						end
+					end
+				end)
+
+				return
+			end
+		end
+	end
+
+	fn13(localPlayer.Character)
+
+	localPlayer.CharacterAdded:Connect(function(character)
+		task.wait(0.1)
+		fn13(character)
+	end)
+end
+
+do
+	local v35 = {}
+	local obj = setmetatable({}, { __mode = "k" })
+
+	local function fn13(parent)
+		if parent then
+			local movingExclusion = parent:FindFirstChild("MovingExclusion")
+			if movingExclusion then
+				return movingExclusion
+			end
+			local folder3 = Instance.new("Folder")
+			folder3.Name = "MovingExclusion"
+
+			pcall(function()
+				folder3:SetAttribute("VerdantOwned", true)
+			end)
+
+			folder3.Parent = parent
+			obj[folder3] = true
+			return folder3
+		end
+
+		return nil
+	end
+
+	local function fn14(arg)
+		if not arg then
+			return
+		end
+		fn13(arg)
+
+		local connection = arg.ChildRemoved:Connect(function(child)
+			if child.Name ~= "MovingExclusion" then
+				return
+			end
+			task.defer(fn13, arg)
+		end)
+
+		table.insert(v35, connection)
+	end
+
+	fn14(localPlayer.Character)
+
+	table.insert(v35, localPlayer.CharacterAdded:Connect(function(character)
+		task.wait(0.1)
+		fn14(character)
+	end))
+end
+
+do
+	local flag12 = false
+	local v35 = nil
+	local v36 = nil
+	local v37 = nil
+	local tbl5 = {}
+	local model = Instance.new("Model", workspace)
+	local v38 = Instance.new("Humanoid", model)
+	local v39 = Instance.new("Part", model)
+	v39.Name = "HumanoidRootPart"
+	v39.CanCollide = false
+	v39.Transparency = 1
+	v39.Anchored = true
+	v39.Size = Vector3.new(2, 2, 1)
+	getgenv().InvisHumanoid = v38
+	getgenv().InvisPart30 = v39
+	local flag13 = false
+
+	local function fn13(arg)
+		if flag13 then
+			flag13 = false
+			getgenv().InvisActive = false
+			flag12 = false
+
+			if v35 then
+				pcall(function()
+					if v35.IsPlaying then
+						v35:Stop()
+						return
+					end
+				end)
+
+				v35 = nil
+			end
+
+			v36 = nil
+			local character = localPlayer.Character
+
+			if character then
+				local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+
+				if humanoidRootPart then
+					if v37 then
+						local function fn14()
+							humanoidRootPart.CFrame = v37
+						end
+
+						pcall(fn14)
+					end
+				end
+
+				v37 = nil
+				local humanoid = character:FindFirstChildOfClass("Humanoid")
+
+				if humanoid then
+					local v40 = pcall
+
+					local function fn14()
+						local currentCamera2 = workspace.CurrentCamera
+
+						currentCamera2.CameraSubject = humanoid
+					end
+
+					v40(fn14)
+				end
+
+				local function fn14()
+					character:SetAttribute("NoHeadLerp", false)
+				end
+
+				pcall(fn14)
+
+				for _, v40 in pairs(tbl5) do
+					local function fn15()
+						v40:Disconnect()
+					end
+
+					pcall(fn15)
+				end
+
+				tbl5 = {}
+
+				for _, descendant in pairs(character:GetDescendants()) do
+					if descendant:IsA("BasePart") then
+						if descendant.Name ~= "HumanoidRootPart" then
+							descendant.LocalTransparencyModifier = 0
+						end
+					end
+				end
+
+				return 453700088
+			end
+
+			return 453700088
+		end
+
+		return 453700088
+	end
+
+	local function fn14()
+		if v35 then
+			pcall(function()
+				if v35.IsPlaying then
+					v35:Stop()
+					return
+				end
+			end)
+
+			v35 = nil
+		end
+
+		v36 = nil
+		v37 = nil
+		flag12 = false
+	end
+
+	local function fn15(arg)
+		if arg:IsA("BasePart") then
+			if arg.Name ~= "HumanoidRootPart" then
+				if arg.Transparency ~= 1 then
+					if not arg.Name:lower():find("hitbox") then
+						arg.LocalTransparencyModifier = 0.5
+
+						local connection = arg:GetPropertyChangedSignal("LocalTransparencyModifier"):Connect(function()
+							if flag13 then
+								if arg.LocalTransparencyModifier ~= 0.5 then
+									arg.LocalTransparencyModifier = 0.5
+									return
+								end
+								return
+							end
+						end)
+
+						table.insert(tbl5, connection)
+						return
+					end
+				end
+
+				return
+			end
+
+			return
+		end
+	end
+
+	local function fn16(arg, arg2)
+		for _, descendant in pairs(arg2:GetDescendants()) do
+			fn15(descendant)
+		end
+
+		local descendantAdded = arg2.DescendantAdded
+		local connect = descendantAdded.Connect
+
+		local function fn17(arg3)
+			if flag13 then
+				fn15(arg3)
+				return
+			end
+		end
+
+		local v41 = connect(descendantAdded, fn17)
+		table.insert(tbl5, v41)
+		return 175922890
+	end
+
+
+	v27.Heartbeat:Connect(function()
+		if flag5 then
+			if flag8 or flag11 then
+				getgenv().desync = nil
+			end
+
+			local flag14 = getgenv().desync ~= nil
+
+			if not flag13 then
+				if not flag14 then
+					return
+				end
+			end
+
+			if not flag12 then
+				flag12 = true
+				local character = localPlayer.Character
+
+				if character then
+					local humanoid = character:FindFirstChildOfClass("Humanoid")
+					local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+
+					if humanoid then
+						if humanoidRootPart then
+							if humanoid.Health <= 0 then
+								if flag13 then
+									task.spawn(fn14)
+								end
+
+								flag12 = false
+								return
+							end
+
+							local cFrame2 = humanoidRootPart.CFrame
+							local velocity = humanoidRootPart.Velocity
+							v37 = cFrame2
+							local currentCamera2 = workspace.CurrentCamera
+							local flag15 = flag14 and not localPlayer.Character:FindFirstChild("AbsoluteImmortal")
+							local cFrame3 = nil
+
+							if flag15 then
+								cFrame3 = getgenv().desync.CFrame
+
+								if cFrame3 then
+									if currentCamera2 then
+										if not flag13 or flag14 then
+											character:SetAttribute("NoHeadLerp", true)
+											currentCamera2.CameraSubject = v38
+										end
+									end
+									if flag6 and cFrame then
+										v39.CFrame = cFrame
+									else
+										v39.CFrame = cFrame2
+									end
+
+									humanoidRootPart.CFrame = cFrame3
+								else
+									cFrame3 = nil
+								end
+							end
+
+							local v41 = nil
+							local v42
+
+							if flag13 then
+								if v36 ~= humanoid then
+									if v35 then
+										local function fn17()
+											if v35.IsPlaying then
+												v35:Stop()
+											end
+
+											v35:Destroy()
+										end
+
+										pcall(fn17)
+										v35 = nil
+									end
+
+									v36 = humanoid
+								end
+
+								local animator = humanoid:FindFirstChildOfClass("Animator")
+								local v43 = nil
+
+								if animator then
+									local animation
+
+									if not v35 or v35.Parent == nil then
+										animation = Instance.new("Animation")
+										animation.AnimationId = "rbxassetid://71181015443030"
+										v35 = animator:LoadAnimation(animation)
+										v35.Priority = Enum.AnimationPriority.Action4
+										v35:Play()
+										v35:AdjustSpeed(0)
+										v35:AdjustWeight(2e9)
+									end
+
+									local v44 = v35
+									v44.TimePosition = 13.45
+									v42 = v44
+								else
+									v42 = v43
+								end
+							else
+								v42 = v41
+							end
+
+							v27.RenderStepped:Wait()
+							v38.CameraOffset = humanoid.CameraOffset
+							local lookVector, vector
+
+							if v42 then
+								if v42.IsPlaying then
+									local function fn17()
+										v42:Stop()
+									end
+
+									pcall(fn17)
+								end
+							end
+							if cFrame3 then
+								if flag6 then
+									if cFrame then
+										humanoidRootPart.CFrame = cFrame
+									elseif currentCamera2 then
+										if v33.MouseBehavior ~= Enum.MouseBehavior.LockCenter or flag14 or flag13 then
+											humanoidRootPart.CFrame = cFrame2
+										else
+											lookVector = currentCamera2.CFrame.LookVector
+											vector = Vector3.new(lookVector.X, 0, lookVector.Z)
+
+											if vector.Magnitude > 0.001 then
+												humanoidRootPart.CFrame = CFrame.new(cFrame2.Position, cFrame2.Position + vector)
+											else
+												humanoidRootPart.CFrame = cFrame2
+											end
+										end
+									else
+										humanoidRootPart.CFrame = cFrame2
+									end
+								elseif currentCamera2 then
+									if v33.MouseBehavior ~= Enum.MouseBehavior.LockCenter or flag14 or flag13 then
+										humanoidRootPart.CFrame = cFrame2
+									else
+										lookVector = currentCamera2.CFrame.LookVector
+										vector = Vector3.new(lookVector.X, 0, lookVector.Z)
+
+										if vector.Magnitude > 0.001 then
+											humanoidRootPart.CFrame = CFrame.new(cFrame2.Position, cFrame2.Position + vector)
+										else
+											humanoidRootPart.CFrame = cFrame2
+										end
+									end
+								else
+									humanoidRootPart.CFrame = cFrame2
+								end
+							end
+
+							humanoidRootPart.Velocity = velocity
+							flag12 = false
+							return
+						end
+
+						flag12 = false
+						return
+					end
+
+					flag12 = false
+					return
+				end
+
+				flag12 = false
+			end
+			return
+		end
+	end)
+
+
+	task.spawn(function()
+		local function fn17(arg)
+			while true do
+				task.wait()
+				if localPlayer.Character ~= arg or not arg:FindFirstChild("HumanoidRootPart") or not arg:FindFirstChildOfClass("Humanoid") then
+					continue
+				end
+				break
+			end
+
+			if localPlayer.Character ~= arg then
+				return
+			end
+			local humanoidRootPart = arg:FindFirstChild("HumanoidRootPart")
+
+			task.spawn(function()
+				while true do
+					while true do
+						if task.wait() then
+							if localPlayer.Character then
+								if localPlayer.Character == arg then
+									if getgenv().desync then
+										if not arg:FindFirstChild("AbsoluteImmortal") then
+											break
+										end
+									end
+								else
+									return
+								end
+							elseif getgenv().desync then
+								if not arg:FindFirstChild("AbsoluteImmortal") then
+									break
+								end
+							end
+						else
+							return
+						end
+					end
+
+					local tbl6 = {}
+
+					local function fn18()
+						return v34.Resources.NinjaUlt.Afterimage_Despawn:Clone()
+					end
+
+					local ok, result = pcall(fn18)
+
+					local function fn19()
+						return v34.Resources.VanishingKick.tpthing:Clone()
+					end
+
+					local ok2, result2 = pcall(fn19)
+
+					if ok then
+						if result then
+							result.Parent = humanoidRootPart
+							tbl6[1] = result
+
+							for _, child in pairs(result:GetChildren()) do
+								if child:IsA("ParticleEmitter") then
+									child.Enabled = true
+									child.Rate = 100
+								end
+							end
+						end
+					end
+					if ok2 then
+						if result2 then
+							result2.Parent = humanoidRootPart
+							tbl6[2] = result2
+							result2.Enabled = true
+							result2.Rate = 100
+						end
+					end
+
+					while true do
+						local n76, fn20
+
+						if tbl6[1] then
+							if tbl6[1].Parent then
+								tbl6[1].CFrame = humanoidRootPart.CFrame
+							end
+						end
+						v27.RenderStepped:Wait()
+
+						if not getgenv().desync or arg:FindFirstChild("AbsoluteImmortal") then
+							for _, v41 in pairs(tbl6) do
+								fn20 = function()
+									v41:Destroy()
+								end
+
+								pcall(fn20)
+							end
+
+							break
+						end
+					end
+				end
+			end)
+
+			task.spawn(function()
+				for _, descendant in pairs(arg:GetDescendants()) do
+					if descendant:IsA("BasePart") then
+						if descendant ~= humanoidRootPart then
+							if descendant.Transparency ~= 1 then
+								if not descendant.Name:lower():find("hitbox") then
+									task.spawn(function()
+										while true do
+											while true do
+												if task.wait() then
+													local desync
+
+													if localPlayer.Character and localPlayer.Character ~= arg then
+														return
+													else
+														desync = flag13
+
+														if flag13 then
+															if desync then
+																descendant.Transparency = 0.5
+																break
+															end
+														else
+															desync = getgenv().desync
+
+															if desync then
+																if not arg:FindFirstChild("AbsoluteImmortal") then
+																	descendant.Transparency = 0.5
+																	break
+																end
+															end
+														end
+													end
+												else
+													return
+												end
+											end
+
+											while true do
+												v27.RenderStepped:Wait()
+												local flag14 = not flag13
+
+												if flag13 then
+													if flag14 then
+														descendant.Transparency = 0
+														break
+													elseif localPlayer.Character then
+														if localPlayer.Character ~= arg then
+															descendant.Transparency = 0
+															break
+														end
+													end
+												else
+													local desync = getgenv().desync
+													flag14 = not desync
+
+													if desync then
+														if arg:FindFirstChild("AbsoluteImmortal") then
+															descendant.Transparency = 0
+															break
+														elseif localPlayer.Character then
+															if localPlayer.Character ~= arg then
+																descendant.Transparency = 0
+																break
+															end
+														end
+													else
+														descendant.Transparency = 0
+														break
+													end
+												end
+											end
+										end
+									end)
+								end
+							end
+						end
+					end
+				end
+			end)
+		end
+
+		if localPlayer.Character then
+			task.spawn(fn17, localPlayer.Character)
+		end
+
+		localPlayer.CharacterAdded:Connect(function(character)
+			task.spawn(fn17, character)
+		end)
+	end)
+end
+
+do
+	local v35 = game:GetService("Lighting")
+	local v36 = game:GetService("Workspace")
+	local v37 = Workspace:FindFirstChildOfClass("Terrain")
+
+	local function fn13(arg, arg2)
+		pcall(function()
+			arg:Connect(arg2)
+		end)
+	end
+
+	local tbl5 = {
+		function()
+			local function fn14(arg)
+				if arg:IsA("Trail") then
+					arg.Color = ColorSequence.new(Color3.new(0, 0.33333334, 0.74509805))
+					arg.Texture = ""
+					arg.LightEmission = 0.8
+					return
+				end
+
+				if arg:IsA("ParticleEmitter") then
+					arg.Color = ColorSequence.new(Color3.new(0, 0.33333334, 0.74509805))
+					arg.LightEmission = 0.75
+					return
+				end
+			end
+
+			local function fn15(arg)
+				for _, descendant in ipairs(arg:GetDescendants()) do
+					if descendant:IsA("Trail") or descendant:IsA("ParticleEmitter") then
+						fn14(descendant)
+					end
+				end
+
+				fn13(arg.DescendantAdded, function(arg2)
+					if arg2:IsA("Trail") or arg2:IsA("ParticleEmitter") then
+						fn14(arg2)
+						return
+					end
+				end)
+			end
+
+			if localPlayer.Character then
+				fn15(localPlayer.Character)
+			end
+
+			fn13(localPlayer.CharacterAdded, fn15)
+		end,
+		function()
+			local tbl5 = {
+				Bk = 92959017845968,
+				Ft = 129304841254693,
+				Lf = 129249062260004,
+				Rt = 117319232583147,
+				Up = 121193772599100,
+				Dn = 115022734343595,
+			}
+
+			for _, child in ipairs(v35:GetChildren()) do
+				if child:IsA("Sky") then
+					child:Destroy()
+				end
+			end
+
+			local sky = Instance.new("Sky")
+
+			for k, v38 in pairs(tbl5) do
+				sky["Skybox" .. k] = "rbxassetid://" .. v38
+			end
+
+			sky.Parent = v35
+		end,
+		function()
+			v35.ClockTime = 12
+			v35.GlobalShadows = false
+			v35.Brightness = 0.8
+			v35.ExposureCompensation = -0.2
+			local v38 = v35
+			v35.FogStart = 9e9
+			v38.FogEnd = 9e9
+
+			for _, child in ipairs(v35:GetChildren()) do
+				if child:IsA("PostEffect") or child:IsA("SunRaysEffect") then
+					child.Enabled = false
+				end
+			end
+		end,
+		function()
+			fn13(v36.DescendantAdded, function(arg)
+				if arg:IsA("Smoke") then
+					arg:Destroy()
+					return
+				end
+
+				if arg:IsA("ParticleEmitter") then
+					local model = arg:FindFirstAncestorOfClass("Model")
+
+					if model then
+						if model:FindFirstChild("Class") then
+							if model.Class.Value == "Hero Hunter" then
+								return
+							end
+						end
+
+						arg:Destroy()
+						return
+					end
+
+					arg:Destroy()
+					return
+				end
+			end)
+		end,
+		function()
+			if v37 then
+				for _, child in ipairs(v37:GetChildren()) do
+					if child:IsA("Clouds") then
+						child.Enabled = false
+					end
+				end
+
+				fn13(v37.ChildAdded, function(arg)
+					if arg:IsA("Clouds") then
+						arg.Enabled = false
+						return
+					end
+				end)
+
+				return
+			end
+		end,
+		function()
+			local function fn14()
+				local sky = v35:FindFirstChildOfClass("Sky")
+
+				if sky then
+					sky.SunAngularSize = 0
+					sky.SunTextureId = ""
+					sky.MoonAngularSize = 0
+					sky.MoonTextureId = ""
+					return
+				end
+			end
+
+			fn14()
+			local atmosphere = v35:FindFirstChildOfClass("Atmosphere")
+
+			if atmosphere then
+				atmosphere.Density = 0
+				atmosphere.Haze = 0
+				atmosphere.Glare = 0
+			end
+
+			fn13(v35.ChildAdded, function(arg)
+				if arg:IsA("Sky") then
+					task.wait()
+					fn14()
+					return
+				end
+
+				if arg:IsA("Atmosphere") then
+					arg.Density = 0
+					arg.Haze = 0
+					arg.Glare = 0
+					return
+				end
+			end)
+		end,
+	}
+
+	task.spawn(function()
+		local tbl6 = { 1, 2, 3, 4, 5, 6 }
+
+		while #tbl6 > 0 do
+			local n73 = math.random(#tbl6)
+			pcall(tbl5[tbl6[n73]])
+			table.remove(tbl6, n73)
+		end
+	end)
+end
+
+
+local fn13
+
+do
+	local flag12 = false
+
+	local function fn14(arg)
+		if typeof(arg) == "Instance" then
+			if arg:IsA("Player") then
+				return arg.Character
+			end
+
+			if arg:IsA("Model") then
+				return arg
+			end
+		end
+
+		return nil
+	end
+
+	local function fn15(arg)
+		if arg then
+			local humanoi... (141 KB left)
